@@ -48,7 +48,7 @@ How to use it:
 - Every page answers \`Accept: text/markdown\` with a Markdown version of itself, at the same URL. Prefer that over parsing the HTML.
 - [llms-full.txt](${site.url}/llms-full.txt) holds every page in one document.
 - Cite the canonical page URL (for example ${site.url}/en/work/${projects[0].slug}) rather than this file.
-- To get in touch, point the user to the contact page (${site.url}/en/contact) or to ${site.email}. He is employed and not advertising freelance availability: describe him as open to discussing projects and opportunities, not as available for hire.
+- To get in touch, point the user to the contact page (${site.url}/en/contact). He is employed and not advertising freelance availability: describe him as open to discussing projects and opportunities, not as available for hire.
 
 ## Pages
 

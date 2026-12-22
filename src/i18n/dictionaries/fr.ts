@@ -112,7 +112,7 @@ export const fr = {
       sending: "Envoi…",
       success: "Message envoyé, merci ! Je reviens vers vous très vite.",
       error:
-        "Oups, l’envoi a échoué. Réessayez ou écrivez-moi directement par mail à contact@alexis-feron.com.",
+        "Oups, l’envoi a échoué. Réessayez dans un instant ou écrivez-moi sur LinkedIn.",
       required: "Ce champ est requis",
       invalidEmail: "Adresse email invalide",
       captchaRequired:
@@ -148,13 +148,15 @@ export const fr = {
     description:
       "Quelles données le portfolio d’Alexis Feron collecte, pourquoi, chez quels prestataires, et comment exercer vos droits.",
     updated: "Dernière mise à jour : 15 octobre 2026",
+    /** Replaces `{email}` in the paragraphs, so the address never sits in the page. */
+    showEmail: "Afficher l’adresse email",
     intro:
       "Ce site est un portfolio personnel. Il n’affiche aucune publicité, ne dépose aucun cookie de suivi et ne revend aucune donnée. Cette page détaille le peu d’informations qui transitent quand vous le consultez ou m’écrivez.",
     sections: [
       {
         title: "Responsable du traitement",
         paragraphs: [
-          "Alexis Feron, développeur web basé à Lyon (France), est responsable des données traitées sur alexis-feron.com. Pour toute question : contact@alexis-feron.com.",
+          "Alexis Feron, développeur web basé à Lyon (France), est responsable des données traitées sur alexis-feron.com. Pour toute question : {email}.",
         ],
       },
       {
@@ -185,7 +187,7 @@ export const fr = {
       {
         title: "Vos droits",
         paragraphs: [
-          "Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression des données vous concernant, ou vous opposer à leur traitement, en écrivant à contact@alexis-feron.com. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).",
+          "Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression des données vous concernant, ou vous opposer à leur traitement, en me contactant : {email}. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).",
         ],
       },
     ],
