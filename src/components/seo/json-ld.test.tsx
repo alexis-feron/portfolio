@@ -32,6 +32,10 @@ describe("PersonJsonLd", () => {
     expect(person.alumniOf[0].name).toBe("IUT Clermont Auvergne");
   });
 
+  it("keeps the contact address out of the structured data", () => {
+    expect(person.email).toBeUndefined();
+  });
+
   it("ties the website to the person", () => {
     expect(website.author["@id"]).toBe(person["@id"]);
   });
