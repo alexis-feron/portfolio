@@ -71,7 +71,6 @@ export function PersonJsonLd({
           image: `${site.url}${site.portrait}`,
           jobTitle: dict.hero.role,
           description: dict.meta.description,
-          email: `mailto:${site.email}`,
           knowsAbout: skills,
           knowsLanguage: ["fr", "en"],
           worksFor,

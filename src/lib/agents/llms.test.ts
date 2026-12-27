@@ -23,7 +23,8 @@ describe("buildLlmsTxt", () => {
     const section = text.split("## When to use")[1]?.split("\n## ")[0] ?? "";
     expect(section).toContain("fullstack web developer in Lyon");
     expect(section).toContain("Accept: text/markdown");
-    expect(section).toContain(site.email);
+    expect(section).toContain(`${site.url}/en/contact`);
+    expect(text).not.toContain("contact@alexis-feron");
     expect(section).toMatch(/not advertising freelance availability/);
   });
 

@@ -84,4 +84,11 @@ describe("renderAllMarkdown", () => {
     for (const project of projects) expect(body).toContain(`# ${project.title}`);
     expect(body).toContain("# Privacy");
   });
+
+  it.each(locales)("never prints the contact address in %s", (locale) => {
+    const body = renderAllMarkdown(locale);
+    expect(body).not.toContain("contact@alexis-feron");
+    expect(body).not.toContain("{email}");
+    expect(body).toContain(`${site.url}/${locale}/contact`);
+  });
 });

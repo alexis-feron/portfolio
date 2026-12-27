@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 
 import { Reveal, RevealMask } from "@/components/ui/reveal";
+import { RevealEmail } from "@/components/ui/reveal-email";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { alternatesFor } from "@/lib/seo";
@@ -23,6 +24,22 @@ export async function generateMetadata({
     description: dict.privacy.description,
     alternates: alternatesFor(locale, "/privacy"),
   };
+}
+
+/**
+ * Paragraphs hold `{email}` instead of the address, which only appears on a
+ * click: the dictionary is sent to the browser, where harvesting bots read it.
+ */
+function withEmail(paragraph: string, label: string) {
+  const [before, after] = paragraph.split("{email}");
+  if (after === undefined) return paragraph;
+  return (
+    <>
+      {before}
+      <RevealEmail label={label} />
+      {after}
+    </>
+  );
 }
 
 /** Laid out like a project page: big title, then numbered sections. */
@@ -75,7 +92,7 @@ export default async function PrivacyPage({ params }: PageParams) {
                         key={paragraph}
                         className="mt-3 max-w-2xl leading-relaxed text-muted"
                       >
-                        {paragraph}
+                        {withEmail(paragraph, privacy.showEmail)}
                       </p>
                     ))}
                   </div>

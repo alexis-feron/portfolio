@@ -114,7 +114,7 @@ export const en: Dictionary = {
       sending: "Sending…",
       success: "Message sent, thank you! I’ll get back to you shortly.",
       error:
-        "Something went wrong. Try again or email me directly at contact@alexis-feron.com.",
+        "Something went wrong. Try again in a moment or message me on LinkedIn.",
       required: "This field is required",
       invalidEmail: "Invalid email address",
       captchaRequired: "Please complete the spam check before sending.",
@@ -149,13 +149,14 @@ export const en: Dictionary = {
     description:
       "What data Alexis Feron’s portfolio collects, why, which providers handle it, and how to exercise your rights.",
     updated: "Last updated: October 15, 2026",
+    showEmail: "Show email address",
     intro:
       "This is a personal portfolio. It shows no ads, sets no tracking cookies and sells no data. This page lists the little information that passes through when you browse it or write to me.",
     sections: [
       {
         title: "Data controller",
         paragraphs: [
-          "Alexis Feron, a web developer based in Lyon, France, is responsible for the data processed on alexis-feron.com. Any question: contact@alexis-feron.com.",
+          "Alexis Feron, a web developer based in Lyon, France, is responsible for the data processed on alexis-feron.com. Any question: {email}.",
         ],
       },
       {
@@ -186,7 +187,7 @@ export const en: Dictionary = {
       {
         title: "Your rights",
         paragraphs: [
-          "Under the GDPR you can ask to access, correct or delete the data concerning you, or object to its processing, by writing to contact@alexis-feron.com. You can also lodge a complaint with the CNIL, the French data protection authority (cnil.fr).",
+          "Under the GDPR you can ask to access, correct or delete the data concerning you, or object to its processing, by contacting me: {email}. You can also lodge a complaint with the CNIL, the French data protection authority (cnil.fr).",
         ],
       },
     ],

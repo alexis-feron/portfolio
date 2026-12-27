@@ -25,7 +25,6 @@ const labels: Record<
   {
     skills: string;
     location: string;
-    email: string;
     form: string;
     socials: string;
     otherLanguage: string;
@@ -38,7 +37,6 @@ const labels: Record<
   fr: {
     skills: "Compétences",
     location: "Localisation",
-    email: "Email",
     form: "Formulaire de contact",
     socials: "Réseaux",
     otherLanguage: "Version anglaise",
@@ -50,7 +48,6 @@ const labels: Record<
   en: {
     skills: "Skills",
     location: "Location",
-    email: "Email",
     form: "Contact form",
     socials: "Socials",
     otherLanguage: "French version",
@@ -93,7 +90,6 @@ function footer(locale: Locale, path: string) {
   return join([
     "---",
     list([
-      `${t.email}: <${site.email}>`,
       `${t.form}: <${url(locale, "/contact")}>`,
       `${t.socials}: ${socials.map((social) => `[${social.label}](${social.url})`).join(", ")}`,
       `${t.otherLanguage} (${localeNames[other]}): <${url(other, path)}>`,
@@ -151,7 +147,6 @@ function contactBlock(locale: Locale, dict: Dictionary) {
   return join([
     dict.contact.description,
     list([
-      `${t.email}: <${site.email}>`,
       `${t.form}: <${url(locale, "/contact")}>`,
       `${t.location}: ${dict.hero.location} (${site.location.timezone})`,
       ...socials.map((social) => `${social.label}: [${social.handle}](${social.url})`),
@@ -216,7 +211,13 @@ function privacy(locale: Locale): string {
     `_${dict.privacy.updated}_`,
     dict.privacy.intro,
     ...dict.privacy.sections.map((section) =>
-      join([`## ${section.title}`, ...section.paragraphs]),
+      join([
+        `## ${section.title}`,
+        // The address stays off the site: agents get the contact page instead.
+        ...section.paragraphs.map((paragraph) =>
+          paragraph.replace("{email}", `<${url(locale, "/contact")}>`),
+        ),
+      ]),
     ),
     footer(locale, "/privacy"),
   ]);
